@@ -1,47 +1,51 @@
-# Repair Service Backend
+# Backend сервиса ремонта техники
 
-Frontend: https://github.com/solodevins/repair-service  
-Сайт: https://solodevins.github.io/repair-service/  
-Docker image: `ghcr.io/solodevins/repair-service-backend:latest`
-FastAPI backend for the Repair Service application. Data is stored in PostgreSQL/PostGIS.
+Backend проекта «Сервис ремонта техники» — REST API на FastAPI с базой данных PostgreSQL/PostGIS.
 
-## Run with Docker Compose
+- **Frontend:** [github.com/solodevins/repair-service](https://github.com/solodevins/repair-service)
+- **Сайт:** [solodevins.github.io/repair-service](https://solodevins.github.io/repair-service/)
+- **Docker-образ API:** `ghcr.io/solodevins/repair-service-backend:latest`
 
-Install Docker Engine and Docker Compose, then run in this repository:
+## Запуск через Docker Compose
+
+Установите Docker Engine и Docker Compose. В корне репозитория выполните:
 
 ```bash
 docker compose up --build -d
 ```
 
-The API listens on port `8000`; Swagger UI is at `http://localhost:8000/docs`, and health check is at `http://localhost:8000/health`.
+API будет доступен на порту `8000`:
 
-Set `CORS_ORIGINS` in `.env` to the exact frontend origin(s), comma-separated. Example:
+- Swagger UI: `http://localhost:8000/docs`
+- Проверка состояния: `http://localhost:8000/health`
+
+По умолчанию API разрешает запросы с любых источников (`CORS_ORIGINS=*`). Для настройки доступа создайте файл `.env` и перечислите разрешённые источники через запятую. Например:
 
 ```env
 CORS_ORIGINS=https://solodevins.github.io
 ```
 
-For local VM access, include the browser page origin and make sure port `8000` is reachable from the host. GitHub Pages is HTTPS, so a plain HTTP API may be blocked by browsers as mixed content; use an HTTPS API endpoint for the hosted frontend.
+Чтобы подключаться к API из браузера на хост-компьютере, укажите origin страницы frontend и убедитесь, что порт `8000` доступен по сети. Для опубликованного сайта GitHub Pages используйте HTTPS-адрес API: браузеры блокируют запросы с HTTPS-страницы к API по обычному HTTP.
 
-## Run without Docker
+## Запуск без Docker
 
-Install Python dependencies and provide a PostgreSQL `DATABASE_URL`:
+Установите зависимости Python и настройте переменную `DATABASE_URL` для PostgreSQL:
 
 ```bash
 python -m pip install -r requirements.txt
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-## Tests
+## Тесты
+
+Запустите backend-тесты командой:
 
 ```bash
 python -m pytest
 ```
 
-GitHub Actions runs tests on pull requests and publishes a GHCR image on pushes to `main`:
+GitHub Actions автоматически запускает тесты для Pull Request и публикует Docker-образ при отправке изменений в ветку `main`. Чтобы загрузить опубликованный образ:
 
 ```bash
 docker pull ghcr.io/solodevins/repair-service-backend:latest
 ```
-
-
