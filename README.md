@@ -44,9 +44,3 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```bash
 python -m pytest
 ```
-
-GitHub Actions автоматически запускает тесты и проверку сборки документации для Pull Request. При отправке изменений в ветку `main` workflow публикует Docker-образ в GHCR и сайт документации в GitHub Pages. Чтобы загрузить опубликованный образ:
-
-```bash
-docker pull ghcr.io/solodevins/repair-service-backend:latest
-```
