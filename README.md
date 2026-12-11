@@ -4,6 +4,7 @@ Backend проекта «Сервис ремонта техники» — REST A
 
 - **Frontend:** [github.com/solodevins/repair-service](https://github.com/solodevins/repair-service)
 - **Сайт:** [solodevins.github.io/repair-service](https://solodevins.github.io/repair-service/)
+- **Документация API (Swagger UI):** [solodevins.github.io/repair-service-backend](https://solodevins.github.io/repair-service-backend/)
 - **Docker-образ API:** `ghcr.io/solodevins/repair-service-backend:latest`
 
 ## Запуск через Docker Compose
@@ -44,7 +45,7 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000
 python -m pytest
 ```
 
-GitHub Actions автоматически запускает тесты для Pull Request и публикует Docker-образ при отправке изменений в ветку `main`. Чтобы загрузить опубликованный образ:
+GitHub Actions автоматически запускает тесты и проверку сборки документации для Pull Request. При отправке изменений в ветку `main` workflow публикует Docker-образ в GHCR и сайт документации в GitHub Pages. Чтобы загрузить опубликованный образ:
 
 ```bash
 docker pull ghcr.io/solodevins/repair-service-backend:latest

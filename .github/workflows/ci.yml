@@ -21,6 +21,40 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m pytest
 
+  documentation-build:
+    name: Check API documentation page
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate Swagger UI page
+        run: |
+          test -s index.html
+          grep -q 'swagger-ui-bundle.js' index.html
+          grep -q '/openapi.json' index.html
+
+  deploy-pages:
+    name: Publish API documentation
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: documentation-build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - name: Prepare Pages artifact
+        run: mkdir public && cp index.html public/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
   publish-container:
     name: Publish API image
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
