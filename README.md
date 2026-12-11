@@ -15,6 +15,14 @@ Backend проекта «Сервис ремонта техники» — REST A
 docker compose up --build -d
 ```
 
+При первом запуске на пустой базе создайте таблицы приложения:
+
+```bash
+docker compose exec -T api python -c 'from app.database import Base, engine; from app.models import Client, Device, RepairRequest, StatusHistory; Base.metadata.create_all(bind=engine); print("Таблицы созданы")'
+```
+
+Команду нужно выполнить после запуска контейнеров и до первого обращения к `/api/clients/`, `/api/devices/` или `/api/repairs/`.
+
 API будет доступен на порту `8000`:
 
 - Swagger UI: `http://localhost:8000/docs`
