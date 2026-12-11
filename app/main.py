@@ -1,13 +1,27 @@
+from contextlib import asynccontextmanager
 import os
 
+import anyio
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.database import Base, engine
+# Import models so SQLAlchemy registers every table before create_all runs.
+from app.models import Client, Device, RepairRequest, StatusHistory
 from app.routers import (
     clients_router,
     devices_router,
     repairs_router,
 )
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    await anyio.to_thread.run_sync(lambda: Base.metadata.create_all(bind=engine))
+    try:
+        yield
+    finally:
+        await anyio.to_thread.run_sync(engine.dispose)
+
 
 app = FastAPI(
     title="Repair Service API",
@@ -16,7 +30,8 @@ app = FastAPI(
         "Позволяет регистрировать клиентов, устройства, "
         "создавать заявки и отслеживать ход ремонта."
     ),
-    version="1.0.0"
+    version="1.0.0",
+    lifespan=lifespan
 )
 
 # The browser UI is hosted separately (for example on GitHub Pages).
