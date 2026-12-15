@@ -7,7 +7,7 @@ Backend проекта «Сервис ремонта техники» — REST A
 - **Документация API (Swagger UI):** [solodevins.github.io/repair-service-backend](https://solodevins.github.io/repair-service-backend/)
 - **Docker-образ API:** `ghcr.io/solodevins/repair-service-backend:latest`
 
-## Быстрый запуск для проверки ЛР7
+## Быстрый запуск
 
 Запустите Docker Desktop на Windows или Docker Engine на Linux. Если старый контейнер API занимает порт 8000, остановите его. В PowerShell или терминале выполните:
 
